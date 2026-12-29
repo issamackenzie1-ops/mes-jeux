@@ -1,5 +1,5 @@
 // Hors ligne : pages et données prises en ligne si le réseau répond vite, sinon la dernière copie ; jaquettes gardées une fois vues.
-const NOM='jeux-',C=NOM+'1',F=["./","index.html","donnees.js","manifest.webmanifest","icone-180.png","icone-192.png"];
+const NOM='jeux-',C=NOM+'2',F=["./","index.html","donnees.js","manifest.webmanifest","icone-180.png","icone-192.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(NOM)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);

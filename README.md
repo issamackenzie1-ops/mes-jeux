@@ -1,1 +1,3 @@
-# mes-jeux
+# Mes jeux
+
+Appli personnelle.

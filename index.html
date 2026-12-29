@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes jeux</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mes jeux"><meta name="theme-color" content="#14171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png">
+<style>
+:root{color-scheme:dark;--bg:#14171e;--pan:#1d222c;--pan2:#262c38;--ink:#eef1f5;--doux:#9aa4b2;--promo:#beee11;--promoF:#3d4f0a;--ligne:#2e3542}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--promo);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:calc(env(safe-area-inset-top) + 20px) 0 8px}
+#ajout,#inst{display:none!important}
+.pied{color:var(--doux);font-size:13px;text-align:center;padding:0 18px calc(env(safe-area-inset-bottom) + 24px)}
+header .w{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#maj{margin:4px 0 0;color:var(--doux);font-size:14px}
+#inst{display:none;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ligne);background:var(--pan);font-weight:600;font-size:14px}
+</style>
+<header><div class="w"><div><h1>Mes jeux</h1><p id="maj">Chargement…</p></div><button id="inst">Installer sur mon Mac</button></div></header>
+
+<style>
+#une{padding:14px 0 6px}
+#une h2,.tete h2{margin:0 0 12px;font-size:22px;font-weight:700}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.promo{flex:0 0 min(340px,82vw);scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--pan);text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.promo .jq{aspect-ratio:460/215}
+.promo .bas{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.remise{background:var(--promo);color:#14171e;font-weight:800;font-size:22px;padding:4px 10px;border-radius:10px;flex:none}
+.px{display:flex;flex-direction:column;line-height:1.15}.px s{color:var(--doux);font-size:13px}.px b{font-size:20px;color:var(--promo)}
+.promo small{margin-left:auto;color:var(--doux);font-size:13px;text-align:right}
+.vide{color:var(--doux);background:var(--pan);border-radius:16px;padding:18px}
+.jq{position:relative;display:flex;align-items:flex-end;padding:14px;font-weight:800;line-height:1.05;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35);overflow:hidden}
+.jq:not([role])::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.22),transparent 45%),linear-gradient(transparent 45%,rgba(0,0,0,.35))}
+.jq span{position:relative;z-index:1}
+.cmp{display:flex;flex-direction:column;gap:4px}.cmp .ligne{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:9px;background:var(--pan2);color:var(--doux);font-size:13.5px;text-decoration:none}.cmp .best{background:var(--promoF);color:var(--ink)}.cmp em{font-style:normal;color:var(--promo);font-weight:700}.cmp b{color:var(--ink)}
+.hist{color:var(--promo);font-size:12.5px}.hist svg{display:block;width:100%;height:36px}.hist span{color:var(--doux)}
+.promo .jq{font-size:28px}
+</style>
+<section id="une"><div class="w"><h2 id="uneT">En promo</h2><div class="rail" id="rail"></div></div></section>
+
+<style>
+.tete{padding:22px 0 0}
+.outils{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.puce{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--pan);font-weight:600;font-size:14px;color:var(--doux)}
+.puce[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+form{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+form input{flex:1 1 220px;height:48px;border-radius:12px;border:1px solid var(--ligne);background:var(--pan);padding:0 14px;font-size:16px}
+form button{height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--promo);color:#14171e;font-weight:700}
+#msg{margin:8px 0 0;color:var(--doux);font-size:14px;min-height:1.5em}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin:8px 0 40px}
+.carte{background:var(--pan);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.carte .jq{aspect-ratio:460/215;font-size:22px}
+.carte .infos{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.etat{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.etat .remise{font-size:15px;padding:2px 7px;border-radius:7px}
+.etat b{font-size:17px}.etat .p{color:var(--promo)}
+.tag{font-size:12.5px;padding:3px 9px;border-radius:10px;background:var(--pan2);color:var(--doux);font-weight:500}
+.x{margin:0;font-size:14px;color:var(--doux);line-height:1.45}
+.act{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.act a,.act button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--ligne);background:none;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.act .sl{background:var(--pan2);border-color:var(--pan2)}
+.seuil{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--doux)}
+.seuil input{width:70px;height:36px;border-radius:8px;border:1px solid var(--ligne);background:var(--bg);padding:0 8px;font-size:16px}
+.tag.fini{background:var(--promoF);color:var(--promo);font-weight:700}
+.achete .jq{filter:saturate(.35) brightness(.8)}
+</style>
+<section class="tete"><div class="w">
+<div class="outils" id="filtres" role="group" aria-label="Filtrer"></div>
+<form id="ajout"><input id="nom" placeholder="Ajouter un jeu : tape son nom" aria-label="Nom du jeu à ajouter" autocomplete="off"><button>Ajouter</button></form>
+<p id="msg" aria-live="polite"></p>
+<div class="grille" id="grille"></div>
+</div></section>
+<p class="pied">Pour ajouter un jeu ou le marquer acheté ou fini, utilise Mes jeux sur ton Mac. Cette version se met à jour toute seule chaque soir.</p>
+<script src="donnees.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=c=>(c/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const jq=j=>{const h=hue(j.n);return/^covers\/[\w-]+\.webp$/.test(j.img||'')?`style="background:#000 url('${j.img}') center/cover" role="img" aria-label="${E(j.n)}"`:`style="background:linear-gradient(135deg,hsl(${h} 55% 38%),hsl(${(h+50)%360} 60% 22%))"`};
+const comparer=j=>{const o=offres(j);if(o.length<2)return'';return`<div class="cmp">${o.map((x,i)=>`<a class="ligne${i===0?' best':''}" ${x.lien?`href="${x.lien}" target="_blank" rel="noopener"`:''}><span>${E(x.m)}</span><span>${x.remise?`<em>−${x.remise} %</em> `:''}<b>${x.prix===0?'Gratuit':eur(x.prix)}</b>${i===0&&o[1].prix>x.prix?' · le moins cher':''}</span></a>`).join('')}</div>`};
+const titre=j=>j.img?'':`<span>${E(j.n)}</span>`;
+const lien=j=>j.appid?`https://store.steampowered.com/app/${encodeURIComponent(j.appid)}/`:(/^https:\/\//.test(j.lien||'')?j.lien:'');
+const ou=j=>j.appid?'Steam':(j.magasin||'');
+const courbe=p=>{const H=(p.hist||[]).filter(x=>Array.isArray(x)&&x[1]>=0);if(H.length<2)return'';const v=H.map(x=>x[1]),mx=Math.max(...v),mn=Math.min(...v),W=200,Hh=36,X=i=>i/(H.length-1)*W,Y=c=>mx===mn?Hh/2:4+(mx-c)/(mx-mn)*(Hh-8);
+ let d='M0 '+Y(v[0]);for(let i=1;i<v.length;i++)d+=` H${X(i).toFixed(1)} V${Y(v[i]).toFixed(1)}`;
+ return`<div class="hist"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span>Depuis le ${E(dt(H[0][0]))} : de ${eur(mn)} à ${eur(mx)}</span></div>`};
+const dt=s=>{if(!s)return'';const d=new Date(s);return isNaN(d)?String(s):d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
+const FILTRES=[['tout','Tout'],['promo','En promo'],['sorti','Sortis'],['bientot','À venir'],['coop','À deux'],['achete','Achetés'],['fini','Finis']];
+let J=[],P={},filtre='tout',db=null;
+// toutes les offres connues d'un jeu : la boutique principale (Steam ou autre) et les autres boutiques
+const offres=j=>{const p=P[j.id];if(!p)return[];const o=[];if(p.prix!=null&&['promo','plein','gratuit','ailleurs'].includes(p.etat))o.push({m:ou(j)||'Steam',prix:p.prix,init:p.init||p.prix,remise:p.remise||0,fin:p.fin,lien:lien(j)});
+ for(const a of p.autres||[])if(a&&a.prix!=null)o.push({m:a.m,prix:a.prix,init:a.init||a.prix,remise:a.remise||0,fin:a.fin,lien:/^https:\/\//.test(a.lien||'')?a.lien:''});return o.sort((a,b)=>a.prix-b.prix)};
+const meilleure=j=>offres(j)[0];
+const etatDe=j=>{const p=P[j.id];if(j.statut==='fini')return'fini';if(j.statut==='achete')return'achete';if(!p)return'attente';const b=meilleure(j);if(b&&b.remise>0)return'promo';return p.etat==='promo'?'plein':p.etat};
+function filtres(){$('#filtres').innerHTML=FILTRES.map(([k,l])=>`<button class="puce" data-k="${k}" aria-pressed="${filtre===k}">${l}</button>`).join('');
+ $('#filtres').querySelectorAll('button').forEach(b=>b.onclick=()=>{filtre=b.dataset.k;filtres();grille()})}
+function ligneEtat(j){const p0=P[j.id],e=etatDe(j),b=meilleure(j),p=b&&e==='promo'?b:p0;
+ if(e==='fini')return'<span class="tag fini">Fini ✓</span>';if(e==='achete')return'<span class="tag">Acheté</span>';
+ if(e==='attente')return'<span class="tag">Prix vérifié au prochain passage</span>';
+ if(e==='promo')return`<span class="remise">−${p.remise} %</span><b class="p">${eur(p.prix)}</b><s style="color:var(--doux)">${eur(p.init)}</s>${offres(j).length>1?`<span class="tag">sur ${E(p.m)}</span>`:''}${p.fin?`<span class="tag">jusqu’au ${E(dt(p.fin))}</span>`:''}`;
+ if(e==='plein')return`<b>${eur(p.prix)}</b><span class="tag">pas de promo${ou(j)&&ou(j)!=='Steam'?' · '+E(ou(j)):''}</span>${p.min&&p.min<p.prix?`<span class="tag">plus bas vu : ${eur(p.min)}</span>`:''}`;
+ if(e==='gratuit')return'<b>Gratuit</b>';
+ if(e==='bientot')return`<span class="tag">À venir${p.sortie?' : '+E(p.sortie):''}</span>`;
+ return`<span class="tag">${E(p.note||'Pas sur Steam pour l’instant')}</span>${p.prix?`<b>${eur(p.prix)}</b>`:''}`}
+function carte(j){const p=P[j.id]||{},url=lien(j);
+ return`<article class="carte ${j.statut==='achete'||j.statut==='fini'?'achete':''}" data-id="${E(j.id)}"><div class="jq" ${jq(j)}>${titre(j)}</div>
+ <div class="infos">${j.img?`<b style="font-size:17px">${E(j.n)}</b>`:''}<div class="etat">${ligneEtat(j)}</div>${comparer(j)}
+ <div class="etat">${j.coop?'<span class="tag">À deux</span>':''}${j.src==='insta'?'<span class="tag">Instagram</span>':''}${j.wish?'<span class="tag">Wishlist Steam</span>':''}</div>
+ ${j.x?`<p class="x">${E(j.x)}</p>`:''}${courbe(p)}
+ ${j.statut!=='achete'&&j.statut!=='fini'?`<label class="seuil">Me prévenir sous <input type="number" min="0" step="1" inputmode="numeric" data-s="${E(j.id)}" value="${j.seuil??''}" aria-label="Prix maximum en euros"> €</label>`:''}
+ <div class="act">${url?`<a class="sl" href="${url}" target="_blank" rel="noopener">Sur ${E(ou(j)||'la boutique')}</a>`:''}${j.r?`<a href="https://www.instagram.com/p/${encodeURIComponent(j.r)}/" target="_blank" rel="noopener">Le reel</a>`:''}${j.statut!=='fini'?`<button data-a="${E(j.id)}">${j.statut==='achete'?'Plus acheté':'Acheté'}</button>`:''}<button data-f="${E(j.id)}">${j.statut==='fini'?'Pas fini':'Fini'}</button>${j.src==='perso'?`<button data-d="${E(j.id)}" aria-label="Retirer ${E(j.n)}">Retirer</button>`:''}</div></div></article>`}
+function grille(){
+ const L=J.filter(j=>!j.cache).filter(j=>{const e=etatDe(j);return filtre==='tout'?e!=='achete'||true:filtre==='coop'?j.coop:filtre==='sorti'?['promo','plein','gratuit','ailleurs'].includes(e):e===filtre});
+ const ordre={promo:0,plein:1,gratuit:1,ailleurs:2,bientot:2,attente:3,absent:4,achete:5,fini:6};
+ L.sort((a,b)=>(ordre[etatDe(a)]??4)-(ordre[etatDe(b)]??4)||a.n.localeCompare(b.n,'fr'));
+ $('#grille').innerHTML=L.length?L.map(carte).join(''):'<p class="vide">Aucun jeu ici pour l’instant.</p>';
+ const pr=J.filter(j=>etatDe(j)==='promo').sort((a,b)=>meilleure(b).remise-meilleure(a).remise);
+ $('#uneT').textContent=pr.length?`En promo : ${pr.length} jeu${pr.length>1?'x':''}`:'En promo';
+ $('#rail').innerHTML=pr.length?pr.map(j=>{const p=meilleure(j);return`<a class="promo" href="${p.lien||lien(j)}" target="_blank" rel="noopener"><div class="jq" ${jq(j)}>${titre(j)}</div><div class="bas"><span class="remise">−${p.remise} %</span><span class="px"><s>${eur(p.init)}</s><b>${eur(p.prix)}</b></span><small>${offres(j).length>1?'sur '+E(p.m)+'<br>':''}${p.fin?'jusqu’au '+E(dt(p.fin)):''}</small></div></a>`}).join(''):`<p class="vide">${Object.keys(P).length?'Aucun de tes jeux n’est en promo en ce moment. Je regarde tous les soirs.':'Les prix arrivent au premier passage de la vérification Steam.'}</p>`;
+ document.querySelectorAll('[data-a],[data-f],[data-d],.seuil').forEach(e=>e.remove());
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>maj(b.dataset.a,{statut:J.find(j=>j.id===b.dataset.a).statut==='achete'?'envie':'achete'}));
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>maj(b.dataset.f,{statut:J.find(j=>j.id===b.dataset.f).statut==='fini'?'achete':'fini'}));
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>maj(b.dataset.d,{cache:true}));
+ document.querySelectorAll('[data-s]').forEach(i=>i.onchange=()=>{const v=i.value===''?null:Math.max(0,Math.round(+i.value));maj(i.dataset.s,{seuil:v})});
+}
+async function maj(id,champs){if(!db)return;try{await db.doc('jeux/'+id).update(champs)}catch(e){$('#msg').textContent='Impossible d’enregistrer pour l’instant.'}}
+$('#ajout').addEventListener('submit',async e=>{e.preventDefault();const n=$('#nom').value.trim();if(!n)return;
+ if(!db){$('#msg').textContent='L’ajout marche quand l’appli est ouverte dans Claude.';return}
+ if(J.some(j=>!j.cache&&j.n.toLowerCase()===n.toLowerCase())){$('#msg').textContent='Ce jeu est déjà dans la liste.';return}
+ const id='u'+Date.now().toString(36);
+ try{await db.doc('jeux/'+id).set({n,src:'perso',statut:'envie',ajout:new Date().toISOString()});$('#nom').value='';$('#msg').textContent=`${n} est ajouté. Je trouve sa page Steam et son prix au prochain passage.`}catch(err){$('#msg').textContent='Impossible d’ajouter pour l’instant.'}});
+filtres();grille();
+{const D=window.DONNEES||{jeux:[],prix:{}};J=D.jeux;P=D.prix;
+ $('#maj').textContent=D.le?`Prix vérifiés le ${new Date(D.le).toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}`:'';grille()}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+}
+</script>
+</body>
+</html>
